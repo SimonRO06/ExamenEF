@@ -38,6 +38,7 @@ public class UsersController : BaseApiController
     [SwaggerResponse(200, "Lista de usuarios obtenida exitosamente", typeof(IEnumerable<UserMemberDto>))]
     [SwaggerResponse(401, "No autorizado - Token JWT requerido")]
     [SwaggerResponse(404, "No se encontraron usuarios")]
+    [SwaggerResponse(429, "JSON uniforme")]
     public async Task<ActionResult<IEnumerable<UserMemberDto>>> GetAll(CancellationToken ct)
     {
         var usuarios = await _unitOfWork.UserMembers.GetAllAsync(ct);
